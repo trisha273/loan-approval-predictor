@@ -1,0 +1,100 @@
+{# One reusable dropdown: label shown, field name, and the list of choices from app.py #}
+{% macro dropdown(label, name) %}
+<div class="form-group">
+    <label>{{ label }}</label>
+    <select name="{{ name }}">
+        {% for v in options[name] %}
+        <option value="{{ v }}" {{ "selected" if form[name] == v }}>
+            {{ ("Good" if v == "1" else "Poor") if name == "Credit_History" else v }}
+        </option>
+        {% endfor %}
+    </select>
+</div>
+{% endmacro %}
+
+{# One reusable number box #}
+{% macro number(label, name) %}
+<div class="form-group">
+    <label>{{ label }}</label>
+    <input type="number" name="{{ name }}" value="{{ form[name] }}" min="0" step="any" required>
+</div>
+{% endmacro %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+
+    <header class="header">
+        <h1>🏦 Loan Approval Predictor</h1>
+        <p>Smart Loan Eligibility Prediction Using Machine Learning</p>
+    </header>
+
+    <!-- Sends the values to the /predict route in app.py -->
+    <form action="/predict" method="POST">
+
+        <section class="card">
+            <h2>Applicant Information</h2>
+            <div class="form-grid">
+                {{ dropdown("Dependents", "Dependents") }}
+                {{ dropdown("Education", "Education") }}
+                {{ dropdown("Self Employed", "Self_Employed") }}
+                {{ dropdown("Property Area", "Property_Area") }}
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Loan Information</h2>
+            <div class="form-grid">
+                {{ number("Applicant Income", "ApplicantIncome") }}
+                {{ number("Co-applicant Income", "CoapplicantIncome") }}
+                {{ number("Loan Amount (in thousands)", "LoanAmount") }}
+                {{ dropdown("Loan Term (months)", "Loan_Amount_Term") }}
+                {{ dropdown("Credit History", "Credit_History") }}
+                {{ dropdown("Select ML Model", "Model") }}
+            </div>
+
+            <div class="button-group">
+                <button type="submit">Predict</button>
+                <button type="reset">Reset</button>
+            </div>
+        </section>
+    </form>
+
+    {# Show an error, or the result, or nothing (first visit) #}
+    {% if error %}
+        <section class="card error">{{ error }}</section>
+    {% elif result %}
+        <section class="card">
+            <h2 class="status {{ 'approved' if result.approved else 'rejected' }}">
+                {{ 'Approved' if result.approved else 'Not Approved' }}
+            </h2>
+            <p>The model estimates a {{ result.percent }}% chance of approval.</p>
+            <!-- Bar colour: red below 40, yellow 40-70, green above 70 -->
+            <meter min="0" max="100" low="40" high="70" optimum="100" value="{{ result.percent }}"></meter>
+
+                        <!-- What the number means: 70 and above, 40 to 69, below 40 -->
+            <div class="meaning">
+                <h3>What this result means</h3>
+                {% if result.percent >= 70 %}
+                    <p><b>Likely approved.</b> Applicants with a profile like this were mostly approved in the data the model learned from.</p>
+                {% elif result.percent >= 40 %}
+                    <p><b>Borderline.</b> The model is unsure. A small change, such as a better credit history or a smaller loan, could tip it either way.</p>
+                {% else %}
+                    <p><b>Likely rejected.</b> Applicants with a profile like this were mostly rejected in the data the model learned from.</p>
+                {% endif %}
+                <p class="small">This is a statistical estimate from past data ({{ result.model }}), not a real bank decision. Real lenders check documents, income proof and their own rules.</p>
+            </div>
+        </section>
+    {% endif %}
+
+</div>
+</body>
+</html>
