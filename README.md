@@ -32,6 +32,7 @@ Evaluation: stratified 80/20 train/test split. Because wrongly approving a bad l
 
 Project structure
 loan-approval-predictor/
+
 ├── data/                         # dataset
 ├── models/
 │   └── loan_models.joblib        # saved pipelines (logistic regression + decision tree)
@@ -54,5 +55,7 @@ Possible next steps: try random forest or gradient boosting, add explanations fo
 Author
 
 Trisha Mallick
+
 Github:https://github.com/trisha273
+
 Linkedin:https://www.linkedin.com/in/trisha-mallick-316784304/
