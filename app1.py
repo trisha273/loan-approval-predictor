@@ -6,7 +6,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 
-import features  # noqa: F401  (the saved models need this file to load)
+import features  
 
 THRESHOLD = 0.5  # probability needed to say "likely approved"
 
@@ -93,41 +93,52 @@ st.divider()
 
 st.header("📖 Understanding Your Loan Prediction")
 
-with st.expander("1. What is Approval Probability?"):
+with st.expander("1. What Does This Web App Do?"):
+    st.write(
+        "This web application predicts the likelihood of a loan being approved "
+        "based on the applicant's financial and personal information. "
+        "The application processes the entered information " 
+        "using Machine Learning models and provides a prediction indicating " 
+        "whether the loan is likely to be Approved or Not Approved by displaying the Approval Probability."
+        "The application uses Logistic Regression and Decision Tree algorithms " 
+        "to demonstrate how machine learning can be applied to loan approval prediction. "
+    )
+
+with st.expander("2. What is Approval Probability?"):
     st.write(
         "Approval probability represents the likelihood of loan approval "
         "predicted by the machine learning model. For example, 85% means "
         "the model estimates an 85% probability of approval."
     )
 
-with st.expander("2. Why is Credit History Important?"):
+with st.expander("3. Why is Credit History Important?"):
     st.write(
         "Credit history indicates the applicant's previous repayment "
         "behaviour. A good credit history generally contributes positively "
         "to loan eligibility predictions."
     )
 
-with st.expander("3. How does Applicant Income affect the result?"):
+with st.expander("4. How does Applicant Income affect the result?"):
     st.write(
         "Applicant income and co-applicant income help the model estimate "
         "the applicant's financial capacity to repay the loan."
     )
 
-with st.expander("4. What is Logistic Regression?"):
+with st.expander("5. What is Logistic Regression?"):
     st.write(
         "Logistic Regression is a supervised machine learning algorithm "
         "used for classification. It estimates the probability of loan "
         "approval based on the input features."
     )
 
-with st.expander("5. What is Decision Tree?"):
+with st.expander("6. What is Decision Tree?"):
     st.write(
         "Decision Tree is a supervised machine learning algorithm that "
         "uses a tree-like structure of decisions to classify loan "
         "applications as likely approved or not approved."
     )
 
-with st.expander("6. Is this an actual bank decision?"):
+with st.expander("7. Is this an actual bank decision?"):
     st.write(
         "No. This project is developed for educational purposes. "
         "The prediction is based on a trained machine learning model "
