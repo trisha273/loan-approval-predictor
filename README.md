@@ -2,8 +2,6 @@
 
 A machine learning web app that estimates whether a loan application will be approved. It compares two models (logistic regression and a decision tree) and shows the approval probability for any applicant you enter. Built with Python, scikit-learn and Streamlit.
 
-Live demo: [FILL IN: your Streamlit link, after deploying]
-
 ## Screenshot of app:-
 <img width="777" height="887" alt="image" src="https://github.com/user-attachments/assets/c95bdf28-89ea-475a-9875-da98252505a2" />
 
