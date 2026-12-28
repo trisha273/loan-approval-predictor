@@ -1,4 +1,4 @@
-## Loan Approval Predictor
+# Loan Approval Predictor
 
 A machine learning web app that estimates whether a loan application will be approved. It compares two models (logistic regression and a decision tree) and shows the approval probability for any applicant you enter. Built with Python, scikit-learn and Streamlit.
 
